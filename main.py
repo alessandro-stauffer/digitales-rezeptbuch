@@ -20,7 +20,7 @@ def show_menu():
     print("7. Einkaufsliste erstellen")
     print("8. Nach Zutaten filtern")
     print("9. Favoriten")
-    print("10. Allergien filtern")
+    print("10. Rezepte nach Allergien filtern")
     print("0. Programm beenden")
 
 def main():

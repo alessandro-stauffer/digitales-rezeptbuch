@@ -64,10 +64,10 @@ def select_recipe ():
     
     # Schleife für Fehleingaben
     while True:
-        UsersChoice = input('\nWähle Rezept-Nr.: ')
+        UsersChoice = input('\nWähle Rezept-Nr.: ').strip()
 
         # Prüfung, ob Eingabe eine Zahl ist
-        if UsersChoice .isdigit():
+        if UsersChoice.isdigit():
 
             # Umwandlung Eingabe von str in int
             UsersChoice = int(UsersChoice)
@@ -82,8 +82,8 @@ def select_recipe ():
                 return SelectedRecipe, UsersChoice-1
 
             # Fehleingaben
-            else: print(' \n--- kein Rezept gefunden --- \n[ERROR] Eingabe ungültig ! (siehe unter "Deine Rezepte" und gebe die Zahl des gewünschten Rezepts ein)') # falsche Zahl
-        else: print ('\n--- kein Rezept gefunden ---\n[ERROR] Eingabe ungültig ! (siehe unter "Deine Rezepte" und gib eine gültige ZAHL ohne Punkt ein)') # Buchstaben statt Zahl
+            else: print(' \n--- kein Rezept gefunden --- \nEingabe ungültig! (siehe unter "Deine Rezepte" und gebe die Zahl des gewünschten Rezepts ein)') # falsche Zahl
+        else: print ('\n--- kein Rezept gefunden ---\nEingabe ungültig! (siehe unter "Deine Rezepte" und gib eine gültige Zahl ohne Punkt ein)') # Buchstaben statt Zahl
 
 
 

@@ -11,7 +11,7 @@ def choose_next_action(options):
         for number, text in options.items():
             print(f"{number}. {text}")
 
-        choice = input("\nWähle eine Option: ").strip()
+        choice = input("\nWähle eine Option: ").strip().upper()
 
         if choice in options:
             return choice

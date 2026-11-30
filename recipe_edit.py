@@ -27,29 +27,29 @@ def edit_recipe(selected_index=None):
 
             # Menüauswahl
             print(f'\n=== Rezept "{edit['name']}" bearbeiten ===')
-            print(f'1. REZEPTNAME ändern [{edit['name']}]' )
-            print(f'2. PORTIONEN ändern [{edit['portions']}]')
+            print(f'1. Rezeptname ändern [{edit['name']}]' )
+            print(f'2. Portionen ändern [{edit['portions']}]')
 
-            print('\n3. ZUTATEN hinzufügen')
-            print('4 ZUTATEN entfernen')
+            print('\n3. Zutaten hinzufügen')
+            print('4. Zutaten entfernen')
 
-            print('\n5. ZUTATEN ändern:')
+            print('\n5. Zutaten ändern:')
             for ingredient in edit['ingredients']:
                 print(f'- [{ingredient['name']} {ingredient['amount']:g} {ingredient['unit']}]')
             
-            print('\n6. ALLERGIEN ändern ', end = '')
+            print('\n6. Allergien ändern ', end = '')
             if not edit['allergies']:
                 print('[keine erfasst]')
             for allergies in edit['allergies']:
                 print(f'[{allergies}]', end = ' ')
             
-            print('\n7. FAVORIT ', end='')
+            print('\n7. Favorit ', end='')
             if edit['favorite'] == True:
                 print('[ja]')
             else: print('[nein]')
             
-            print('\n8. zurück zur REZEPTLISTE [R]')
-            print('9. zurück zum HAUPTMENÜ [H]')
+            print('\n8. zurück zur Rezeptliste')
+            print('9. zurück zum Hauptmenü')
 
         
             select = input('\nWähle anhand der Nummer was du bearbeiten möchtest: ').strip().lower()
@@ -101,14 +101,14 @@ def edit_recipe(selected_index=None):
                             selected_ingredient = edit['ingredients'][number]
                             row = input(f'"{selected_ingredient['name']} {selected_ingredient['amount']} {selected_ingredient['unit']}" wirklich löschen? (j/n): ').lower().strip()
                             while row not in ("j", "n"):
-                                row = input('[ERROR] Ungültige Eingabe! Wähle J oder N: ').lower().strip()
+                                row = input('Ungültige Eingabe! Wähle J oder N: ').lower().strip()
 
                             if row == "n":
                                 break
 
                             elif row == "j":
                                 if len(edit['ingredients']) == 1:
-                                    print("[ERROR] Die letzte Zutat darf nicht gelöscht werden.")
+                                    print("Die letzte Zutat darf nicht gelöscht werden.")
                                     continue
 
                                 delete = edit['ingredients'].pop(number)
@@ -121,8 +121,8 @@ def edit_recipe(selected_index=None):
 
                             break         
 
-                        else: print('[ERROR] Eingabe ungültig ! Siehe Zutatenliste und gib die ZAHL der gewünschten ZEILE ohne Punkt ein.')
-                    else: print('[ERROR] Eingabe ungültig ! Siehe Zutatenliste und gib die ZAHL der gewünschten ZEILE ohne Punkt ein.')
+                        else: print('Eingabe ungültig! Siehe Zutatenliste und gib die Zahl der gewünschten Zeile ohne Punkt ein.')
+                    else: print('Eingabe ungültig! Siehe Zutatenliste und gib die Zahl der gewünschten Zeile ohne Punkt ein.')
                                           
                 if deleted:
                     break
@@ -132,43 +132,54 @@ def edit_recipe(selected_index=None):
             elif select == "5" or select == "5.":
                 print(f'\n=== Zutaten "{edit['name']}" ändern ===')
                 for no, ingredients in enumerate(edit['ingredients']):
-                    print(f'{no+1}. [{ingredients['name']} {ingredients['amount']} {ingredients['unit']}]')
+                    print(f'{no+1}. {ingredients['name']} {ingredients['amount']} {ingredients['unit']}')
 
                 changed = False
-                
-                while True:
-                    number = input('\nWähle die Zeile, die du ändern willst (oder wähle "Z" für zurück): ').lower().strip()
-                    if number == "z":
-                        break
-                    
-                    if number .isdigit():
-                        number = int(number)-1
+
+                number = input('\nWähle die Zeile, die du ändern willst (oder wähle "Z" für zurück): ').lower().strip()
+                if number == "z":
+                    break
                         
-                        if 0 <= number < len(edit['ingredients']):     
+                if number.isdigit():
+                    number = int(number)-1
                             
+                    if 0 <= number < len(edit['ingredients']):  
 
-                            row = edit['ingredients'][number]          
-                            print(f'[{row['name']} {row['amount']} {row['unit']}]')
+                        print(f'\n=== Zutatenangaben bearbeiten ===')
+                        print(f'1. Zutatenname' )
+                        print(f'2. Zutatenmenge')   
+                        print(f'3. Einheit') 
 
+                        x = input('\nWähle die Angabe, die du ändern willst (oder wähle "Z" für zurück): ').lower().strip()
+
+                        row = edit['ingredients'][number]          
+                        print(f'[{row['name']} {row['amount']} {row['unit']}]')
+
+                        if x == "1" or x == "1.":
                             row['name'] = ask_ingredient_name()
                             print(f'Gespeicherte Änderung: [{row['name']}]')
 
+                        elif x == "2" or x == "2.":
+
                             row['amount'] = ask_ingredient_amount()
-                            print(f'Gespeicherte Änderung: [{row['name']} {row['amount']}]')           
+                            print(f'Gespeicherte Änderung: [{row['name']} {row['amount']}]')  
+
+                        elif x == "3" or x == "3.":        
 
                             row['unit']= ask_ingredient_unit()
                             print(f'Gespeicherte Änderung: [{row['name']} {row['amount']} {row['unit']}]') 
-                            print('\n--- Zutaten erfolgreich aktualisiert ---\n')
+                                    
+                        print('\n--- Zutaten erfolgreich aktualisiert ---\n')
 
-                            recipes = load_recipes()
-                            recipes[index] = edit
-                            save_recipes(recipes)
-                            changed = True
+                        recipes = load_recipes()
+                        recipes[index] = edit
+                        save_recipes(recipes)
+                        changed = True
 
-                            break         
+                        break        
 
-                        else: print('[ERROR] Eingabe ungültig ! Siehe Zutatenliste und gib die ZAHL der gewünschten ZEILE ohne Punkt ein.')
-                    else: print('[ERROR] Eingabe ungültig ! Siehe Zutatenliste und gib die ZAHL der gewünschten ZEILE ohne Punkt ein.')
+                    else: print('Eingabe ungültig! Siehe Zutatenliste und gib die Zahl der gewünschten Zeile ohne Punkt ein.')
+                else: print('Eingabe ungültig! Siehe Zutatenliste und gib die Zahl der gewünschten Zeile ohne Punkt ein.')
 
                 if changed:
                     break
@@ -181,7 +192,7 @@ def edit_recipe(selected_index=None):
                 recipes = load_recipes()
                 recipes[index] = edit
                 save_recipes(recipes)
-                print('---Allergien erfolgreich aktualisiert ---\n')
+                print('--- Allergien erfolgreich aktualisiert ---\n')
                 break
             
             elif select == "7" or select == "7.":        
@@ -202,16 +213,18 @@ def edit_recipe(selected_index=None):
                 save_recipes(recipes)
                 break
                             
-            elif select == "8" or select == "r" or select == "8.":
+            elif select == "8" or select == "8.":
                 break 
 
-            elif select == "9" or select == "h" or select == "9.":
+            elif select == "9" or select == "9.":
                 clear_screen()
                 return
 
-            else: print('\n[ERROR] Eingabe ungültig ! (gib eine Zahl zwischen 1-9 ein) ')
+            while True:
+                print('\nEingabe ungültig! (gib eine Zahl zwischen 1-9 ein)' )
+                break
 
-        if select in ("8", "8.", "r"):
+        if select in ("8", "8."):
             continue
 
         choice = choose_next_action({

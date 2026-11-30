@@ -3,7 +3,7 @@ from storage import save_recipes
 from navigation import clear_screen, choose_next_action
 from recipe_display import details_recipe
 
-allergies = ["Gluten", "Laktose", "Nüsse", "Eier", "Soja", "Sesam", "Krebstiere", "Weichtiere"]
+allergies = ["Gluten", "Laktose", "Nüsse", "Eier", "Soja", "Sesam", "Krebstiere", "Weichtiere", "Fische"]
 
 def ask_recipe_allergies():
     list_allergies = []
@@ -118,7 +118,7 @@ def user_input1_favorites(): #checkt nur user input1. Wenn ungültig wird wieder
 def user_input2_favorites(): #checkt nur user input2. Wenn ungültig wird wieder gefragt mithilfe while loop
     while True:
         print('\n=== Favoriten bearbeiten ===')
-        print('\n1. Hinzufügen [H]' )
+        print('1. Hinzufügen [H]' )
         print('2. Entfernen [E]')
         user_input2 = input("\nWähle anhand der Nummer was du machen möchtest: ").strip().upper()
 
@@ -150,7 +150,7 @@ def edit_favorites():
         clear_screen()
         recipes = load_recipes()
         print('\n=== Favoriten ===')
-        print('\n1. Favoriten anzeigen' )
+        print('1. Favoriten anzeigen' )
         print('2. Favoriten bearbeiten')
         
         show_favorites = input("\nWähle anhand der Nummer was du machen möchtest: ").strip()
