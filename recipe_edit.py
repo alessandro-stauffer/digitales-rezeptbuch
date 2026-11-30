@@ -89,7 +89,7 @@ def edit_recipe(selected_index=None):
                 deleted = False
                 
                 while True:
-                    number = input('\nWähle die Zeile, die du entfernen willst (oder wähle "Z" für zurück): ').lower().strip()
+                    number = input('\nWähle die Zeilennummer, die du entfernen willst (oder wähle "Z" für zurück): ').lower().strip()
                     if number == "z":
                         break
                     
@@ -136,7 +136,7 @@ def edit_recipe(selected_index=None):
 
                 changed = False
 
-                number = input('\nWähle die Zeile, die du ändern willst (oder wähle "Z" für zurück): ').lower().strip()
+                number = input('\nWähle die Zeilennummer, die du ändern willst (oder wähle "Z" für zurück): ').lower().strip()
                 if number == "z":
                     break
                         

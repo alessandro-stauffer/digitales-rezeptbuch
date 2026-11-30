@@ -213,7 +213,7 @@ def user_input_allergies():
     valid_input = [str(x) for x in range(1, len(allergies)+1)]
 
     while True:
-        user_input = input("Wähle anhand der Nummer nach welchen Allergien du filtern möchtest (1-8 oder fertig): ")
+        user_input = input("Wähle anhand der Nummer nach welchen Allergien du filtern möchtest (1-8) oder gib 'fertig' ein um die Allergieauswahl zu beenden: ")
         if user_input.lower().strip() == "fertig":
             if len(list_allergies) > 0:
                 return list_allergies

@@ -82,8 +82,8 @@ def select_recipe ():
                 return SelectedRecipe, UsersChoice-1
 
             # Fehleingaben
-            else: print(' \n--- kein Rezept gefunden --- \nEingabe ungültig! (siehe unter "Deine Rezepte" und gebe die Zahl des gewünschten Rezepts ein)') # falsche Zahl
-        else: print ('\n--- kein Rezept gefunden ---\nEingabe ungültig! (siehe unter "Deine Rezepte" und gib eine gültige Zahl ohne Punkt ein)') # Buchstaben statt Zahl
+            else: print(' \n--- kein Rezept gefunden --- \nEingabe ungültig! (siehe unter "Rezeptliste" und gebe die Zahl des gewünschten Rezepts ein)') # falsche Zahl
+        else: print ('\n--- kein Rezept gefunden ---\nEingabe ungültig! (siehe unter "Rezeptliste" und gib eine gültige Zahl ohne Punkt ein)') # Buchstaben statt Zahl
 
 
 

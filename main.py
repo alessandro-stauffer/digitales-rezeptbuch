@@ -16,11 +16,11 @@ def show_menu():
     print("3. Rezepte anzeigen")
     print("4. Rezept bearbeiten")
     print("5. Rezept löschen")
-    print("6. Zutatenmengen skalieren")
+    print("6. Rezept skalieren")
     print("7. Einkaufsliste erstellen")
     print("8. Nach Zutaten filtern")
     print("9. Favoriten")
-    print("10. Rezepte nach Allergien filtern")
+    print("10. Rezepte nach Allergien anzeigen")
     print("0. Programm beenden")
 
 def main():

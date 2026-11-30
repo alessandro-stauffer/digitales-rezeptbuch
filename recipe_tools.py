@@ -43,7 +43,7 @@ def scale_recipe_menu(selected_index=None):
             for i, recipe in enumerate(recipes):
                 print(f"{i + 1}. {recipe['name']}")
 
-            numbers = input("Wähle Rezeptnummer/n (z.B. 1,4): ")
+            numbers = input("Gib die Rezeptnummer/n ein (z.B. 1,4): ")
         else:
             numbers = str(selected_index + 1)
             selected_index = None
