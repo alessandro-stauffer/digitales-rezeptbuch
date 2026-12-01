@@ -145,38 +145,56 @@ def edit_recipe(selected_index=None):
                             
                     if 0 <= number < len(edit['ingredients']):  
 
-                        print(f'\n=== Zutatenangaben bearbeiten ===')
-                        print(f'1. Zutatenname' )
-                        print(f'2. Zutatenmenge')   
-                        print(f'3. Einheit') 
+                        row = edit['ingredients'][number] 
 
-                        x = input('\nWähle die Angabe, die du ändern willst (oder wähle "Z" für zurück): ').lower().strip()
+                        while True:
 
-                        row = edit['ingredients'][number]          
-                        print(f'[{row['name']} {row['amount']} {row['unit']}]')
+                            print(f'\n=== Zutatenangaben bearbeiten ===')
+                            print(f'1. Zutatenname [{row['name']}]' )
+                            print(f'2. Zutatenmenge [{row['amount']}]')   
+                            print(f'3. Einheit [{row['unit']}]') 
 
-                        if x == "1" or x == "1.":
-                            row['name'] = ask_ingredient_name()
-                            print(f'Gespeicherte Änderung: [{row['name']}]')
+                            x = input('\nWähle die Angabe, die du ändern willst (oder wähle "Z" für zurück): ').lower().strip()
 
-                        elif x == "2" or x == "2.":
+                            if x == "z":
+                                break
 
-                            row['amount'] = ask_ingredient_amount()
-                            print(f'Gespeicherte Änderung: [{row['name']} {row['amount']}]')  
+                            if x == "1" or x == "1.":
+                                row['name'] = ask_ingredient_name()
+                                print(f'Gespeicherte Änderung: {row['name']}')
 
-                        elif x == "3" or x == "3.":        
+                            elif x == "2" or x == "2.":
 
-                            row['unit']= ask_ingredient_unit()
-                            print(f'Gespeicherte Änderung: [{row['name']} {row['amount']} {row['unit']}]') 
-                                    
-                        print('\n--- Zutaten erfolgreich aktualisiert ---\n')
+                                row['amount'] = ask_ingredient_amount()
+                                print(f'Gespeicherte Änderung: [{row['name']} {row['amount']}]')  
 
-                        recipes = load_recipes()
-                        recipes[index] = edit
-                        save_recipes(recipes)
-                        changed = True
+                            elif x == "3" or x == "3.":        
 
-                        break        
+                                row['unit']= ask_ingredient_unit()
+                                print(f'Gespeicherte Änderung: [{row['name']} {row['amount']} {row['unit']}]') 
+
+                            else:
+                                print('Eingabe ungültig! Wähle 1, 2, 3 oder z.')
+                                continue
+                                        
+                            print('\n--- Zutaten erfolgreich aktualisiert ---\n')
+
+                            recipes = load_recipes()
+                            recipes[index] = edit
+                            save_recipes(recipes)
+                            changed = True
+
+                            again = input('Möchtest du noch eine andere Angabe dieser Zutat ändern? (j/n): ').lower().strip()
+                            while again not in ("j", "n"):
+                                again = input('Ungültige Eingabe! Wähle J oder N: ').lower().strip()
+
+                            if again == "n":
+                                again2 = input('Möchtest du noch eine andere Angabe dieses Rezepts ändern? (j/n): ').lower().strip()
+                                while again2 not in ("j", "n"):
+                                    again = input('Ungültige Eingabe! Wähle J oder N: ').lower().strip()
+
+                                if again == "n":
+                                    break        
 
                     else: print('Eingabe ungültig! Siehe Zutatenliste und gib die Zahl der gewünschten Zeile ohne Punkt ein.')
                 else: print('Eingabe ungültig! Siehe Zutatenliste und gib die Zahl der gewünschten Zeile ohne Punkt ein.')
