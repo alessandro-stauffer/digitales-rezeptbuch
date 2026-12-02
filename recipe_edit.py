@@ -272,10 +272,10 @@ def edit_recipe(selected_index=None):
 
         clear_screen()
 
+        print_edit_menu(edit)
+
         # Schleife für Menünavigation
         while True:
-
-            print_edit_menu(edit)
         
             select = input('\nWähle anhand der Nummer was du bearbeiten möchtest: ').strip().lower()
         
@@ -320,9 +320,8 @@ def edit_recipe(selected_index=None):
                 clear_screen()
                 return
 
-            while True:
-                print('\nEingabe ungültig! (gib eine Zahl zwischen 1-9 ein)' )
-                break
+            print('\nEingabe ungültig! (gib eine Zahl zwischen 1-9 ein)' )
+           
 
         if select in ("8", "8."):
             continue
