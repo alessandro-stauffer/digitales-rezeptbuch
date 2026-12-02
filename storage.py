@@ -28,8 +28,18 @@ def import_recipe(file_path):
         if not validate_import_recipe(recipe):
             print("Das Rezept enthält ungültige Daten.")
             return None
+    # eine Unterart von OSError --> FileNotFoundError zuerst damit dieses print Statement auftritt und nicht das von OSError
     except FileNotFoundError:
         print("Die Datei wurde nicht gefunden.")
+        return None
+    except PermissionError:
+        print("Kein Zugriff auf die Datei. Prüfe, ob du eine Datei (keinen Ordner) angegeben hast.")
+        return None
+    except OSError:
+        print("Der Dateipfad ist ungültig.")
+        return None
+    except UnicodeDecodeError:
+        print("Die Datei ist keine gültige Textdatei. Bitte wähle eine .json-Datei.")
         return None
     except json.JSONDecodeError:
         print("Die Importdatei ist beschädigt.")
