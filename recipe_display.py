@@ -14,7 +14,9 @@ def show_recipes():
         # Absicherung Absturz wegen Schleife bei leerem Rezeptbuch
         if not SelectRecipe:
             clear_screen()
-            print("Es sind noch keine Rezepte vorhanden.")
+            # kommt in die if-Schleife wenn Rezeptbuch leer ist
+            if not load_recipes():
+                print("Es sind noch keine Rezepte vorhanden.")
             return
 
         clear_screen()
@@ -64,7 +66,12 @@ def select_recipe ():
     
     # Schleife für Fehleingaben
     while True:
-        UsersChoice = input('\nWähle Rezept-Nr.: ').strip()
+        UsersChoice = input('\nWähle Rezept-Nr. (oder wähle "z" für zurück): ').strip().lower()
+
+        if UsersChoice == "z":
+            # zwei mal None weil select_recipe zwei Werte zurückgibt
+            # wenn nur ein Wert zurückgegeben wird gibt es ein TypeError
+            return None, None
 
         # Prüfung, ob Eingabe eine Zahl ist
         if UsersChoice.isdigit():
@@ -99,7 +106,7 @@ def details_recipe(details):
     print('\nZutaten:')
 
     for ingredients in details['ingredients']:
-        print(f'- {ingredients['name']} {ingredients['amount']:g} {ingredients['unit']}')
+        print(f'- {ingredients['name']}: {ingredients['amount']:g} {ingredients['unit']}')
 
     if not details['allergies']:
         print('\nAllergien: keine erfasst')

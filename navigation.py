@@ -16,4 +16,4 @@ def choose_next_action(options):
         if choice in options:
             return choice
 
-        print("Ungültige Eingabe. Bitte versuche es erneut.")
+        print("Ungültige Eingabe! Bitte versuche es erneut.")

@@ -26,7 +26,7 @@ def show_menu():
 def main():
     while True:
         show_menu()
-        choice = input("Wähle eine Option: ")
+        choice = input("Wähle eine Option: ").strip()
         if choice == "0":
             break
 

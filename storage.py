@@ -22,6 +22,7 @@ def load_recipes():
 # Funktion wurde aufgrund des Feedbacks von Dr. Härer
 # während der Prüfung der User Stories erstellt.
 def import_recipe(file_path):
+    file_path = file_path.strip().strip('"').strip("'") # wenn man Pfad kopiert werden hinten und vorne Gänsefusschen und Leerzeichen entfernt
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             recipe = json.load(file)

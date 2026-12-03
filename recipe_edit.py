@@ -18,13 +18,13 @@ def print_edit_menu(edit):
 
     print('\n5. Zutaten ändern:')
     for ingredient in edit['ingredients']:
-        print(f'- [{ingredient['name']} {ingredient['amount']:g} {ingredient['unit']}]')
+        print(f'- {ingredient['name']}: {ingredient['amount']:g} {ingredient['unit']}')
             
     print('\n6. Allergien ändern ', end = '')
     if not edit['allergies']:
         print('[keine erfasst]')
-    for allergies in edit['allergies']:
-        print(f'[{allergies}]', end = ' ')
+    else:
+        print(f'[{", ".join(edit["allergies"])}]')
             
     print('\n7. Favorit ', end='')
     if edit['favorite'] == True:
@@ -39,12 +39,16 @@ def print_edit_menu(edit):
 # Rezeptname ändern (1.)
 def change_recipe_name(edit, index):
 
-    edit['name'] = ask_recipe_name()
+    name = ask_recipe_name()
+
+    if name is None:
+        return None
+    edit['name'] = name
 
     recipes = load_recipes()
     recipes[index] = edit
     save_recipes(recipes)
-    print('--- Rezeptname erfolgreich aktualisiert ---\n')
+    print('\n--- Rezeptname erfolgreich aktualisiert ---\n')
 
 
 # Portionen ändern (2.)
@@ -54,7 +58,7 @@ def change_portions(edit, index):
     recipes = load_recipes()
     recipes[index] = edit
     save_recipes(recipes)
-    print('--- Portionen erfolgreich aktualisiert ---\n')
+    print('\n--- Portionen erfolgreich aktualisiert ---\n')
 
 
 # Zutaten hinzufügen (3.)
@@ -64,7 +68,7 @@ def add_ingredients(edit, index):
     recipes = load_recipes()
     recipes[index] = edit
     save_recipes(recipes)
-    print('--- Zutaten erfolgreich hinzugefügt ---')
+    print('\n--- Zutaten erfolgreich hinzugefügt ---')
 
 
 # Zutaten entfernen (4.)
@@ -76,7 +80,7 @@ def remove_ingredient(edit, index):
     deleted = False
                 
     while True:
-        number = input('\nWähle die Zeilennummer, die du entfernen willst (oder wähle "Z" für zurück): ').lower().strip()
+        number = input('\nWähle die Zeilennummer, die du entfernen willst (oder wähle "z" für zurück): ').lower().strip()
         if number == "z":
             break
                     
@@ -124,9 +128,9 @@ def change_ingredient(edit, index):
 
     changed = False
 
-    number = input('\nWähle die Zeilennummer, die du ändern willst (oder wähle "Z" für zurück): ').lower().strip()
+    number = input('\nWähle die Zeilennummer, die du ändern willst (oder wähle "z" für zurück): ').lower().strip()
     if number == "z":
-        return True     # vorher: break (verlässt das Bearbeitungsmenu)
+        return False     # vorher: break (verlässt das Bearbeitungsmenu)
                         
     if number.isdigit():
         number = int(number)-1
@@ -147,7 +151,6 @@ def change_ingredient(edit, index):
 
 # Zutaten eines Rezepts ändern und Navigationsmenü dazu (5.)
 def edit_ingredient_details(edit, index, row):
-    changed = False
 
     while True:
 
@@ -156,10 +159,10 @@ def edit_ingredient_details(edit, index, row):
         print(f'2. Zutatenmenge [{row['amount']}]')   
         print(f'3. Einheit [{row['unit']}]') 
 
-        x = input('\nWähle die Angabe, die du ändern willst (oder wähle "Z" für zurück): ').lower().strip()
+        x = input('\nWähle die Angabe, die du ändern willst (oder wähle "z" für zurück): ').lower().strip()
 
         if x == "z":
-            break
+            return False #geht zurück ins Bearbeitungsmenü
 
         if x == "1" or x == "1.":
             row['name'] = ask_ingredient_name()
@@ -182,7 +185,6 @@ def edit_ingredient_details(edit, index, row):
         recipes = load_recipes()
         recipes[index] = edit
         save_recipes(recipes)
-        changed = True
 
         again = input('Möchtest du noch eine andere Angabe dieser Zutat ändern? (j/n): ').lower().strip()
         while again not in ("j", "n"):
@@ -191,12 +193,11 @@ def edit_ingredient_details(edit, index, row):
         if again == "n":
             again2 = input('Möchtest du noch eine andere Angabe dieses Rezepts ändern? (j/n): ').lower().strip()
             while again2 not in ("j", "n"):
-                again = input('Ungültige Eingabe! Wähle J oder N: ').lower().strip()
+                again2 = input('Ungültige Eingabe! Wähle J oder N: ').lower().strip()
 
-            if again == "n":
-                break        
-
-    return changed
+            if again2 == "j":
+                return False        #damits zurück ins Bearbeitungsmenü geht
+            return True     #es geht weiter zur nächsten Frage
 
 
 # Allergien ändern (6.)
@@ -206,21 +207,21 @@ def change_allergies(edit, index):
     recipes = load_recipes()
     recipes[index] = edit
     save_recipes(recipes)
-    print('--- Allergien erfolgreich aktualisiert ---\n')
+    print('\n--- Allergien erfolgreich aktualisiert ---\n')
             
 
 # Favorit ändern (7.)
 def change_favorit(edit, index):      
     # Update Anpassung neue Version favorites
     user_input2 = user_input2_favorites()
-    if user_input2.upper().strip() == "H" or user_input2.upper().strip() == "1." or user_input2.upper().strip() == "1":
-        print('--- Favorit erfolgreich aktualisiert ---\n')
+    if user_input2 == "1" or user_input2 == "1.":
         edit["favorite"] = True
+        print('\n--- Favorit erfolgreich aktualisiert ---\n')
                     
                 
-    elif user_input2.upper().strip() == "E" or user_input2.upper().strip() == "2." or user_input2.upper().strip() == "2":
+    elif user_input2 == "2" or user_input2 == "2.":
         edit["favorite"] = False
-        print('--- Favorit erfolgreich aktualisiert ---\n')
+        print('\n--- Favorit erfolgreich aktualisiert ---\n')
 
     recipes = load_recipes()
     recipes[index] = edit
@@ -297,6 +298,8 @@ def edit_recipe(selected_index=None):
                     break
 
                 clear_screen()
+                print_edit_menu(edit)
+                continue
 
             elif select == "5" or select == "5.":
                 changed = change_ingredient(edit, index)
@@ -304,6 +307,8 @@ def edit_recipe(selected_index=None):
                     break
 
                 clear_screen()
+                print_edit_menu(edit)
+                continue
               
             elif select == "6" or select == "6.":
                 change_allergies(edit, index)

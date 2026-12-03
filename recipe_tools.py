@@ -43,7 +43,11 @@ def scale_recipe_menu(selected_index=None):
             for i, recipe in enumerate(recipes):
                 print(f"{i + 1}. {recipe['name']}")
 
-            numbers = input("Gib die Rezeptnummer/n ein (z.B. 1,4): ")
+            numbers = input("Gib die Rezeptnummer/n ein (z.B. 1,4) oder wähle 'z' für zurück: ").strip().lower()
+
+            if numbers == "z":
+                clear_screen()
+                return
         else:
             numbers = str(selected_index + 1)
             selected_index = None
@@ -137,8 +141,14 @@ def create_shopping_list_pdf(ingredients):
         pdf.drawString(50, y, text)
         y -= 25
 
-    pdf.save()
-    print("\n--- Die Datei einkaufsliste.pdf wurde erstellt ---\n")
+    # die Einkaufsliste kann nicht überschrieben werden, wenn sie noch irgendwo geöffnet ist (PersmissionError) --> deshalb hier try and exception
+    try:
+        pdf.save()
+        print("\n--- Die Datei einkaufsliste.pdf wurde erstellt ---\n")
+
+    except PermissionError:
+        print("\nFehler: einkaufsliste.pdf konnte nicht gespeichert werden.")
+        print("Bitte schliesse die Datei, falls sie noch geöffnet ist, und versuche es erneut.\n")
 
 
 # Zutaten aus den bereits skalierten Rezepten sammeln
@@ -219,12 +229,12 @@ def print_shopping_list(combined_ingredients):
 
 
 # Navigationsmenü 
-def shopping_list_menu(scaled_recipe=None):
+def shopping_list_menu(scaled_recipes=None):
     while True:
-        if scaled_recipe is None:
+        if scaled_recipes is None:
             clear_screen()
 
-        if scaled_recipe is not None:
+        if scaled_recipes is not None:
             all_ingredients = collect_scaled_ingredients(scaled_recipes)
 
         else:   

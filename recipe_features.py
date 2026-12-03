@@ -9,17 +9,18 @@ ALLERGIES = ["Gluten", "Laktose", "Nüsse", "Eier", "Soja", "Sesam", "Krebstiere
 def print_allergies():
     number = 1
     for allergy in ALLERGIES:
-        print(f"{number}: {allergy}")
+        print(f"{number}. {allergy}")
         number += 1
 
 
+# Allergien mit Hilfe der Nummern auswählen
 def select_allergies():
     selected_allergies = []
 
     valid_input = [str(x) for x in range(1, len(ALLERGIES)+1)]
 
-    while True: #while loop damit immer wieder nach Input gefragt wird. while loop wird beendet sobald etwas returned wird
-        user_input = input(f"Allergie auswählen (1-{len(ALLERGIES)} oder fertig): ").strip()
+    while True:
+        user_input = input(f"\nAllergie auswählen (1-{len(ALLERGIES)} oder fertig): ").strip()
 
         if user_input.lower() == "fertig":
             return selected_allergies
@@ -40,12 +41,14 @@ def select_allergies():
                 print(f"{allergy} wurde hinzugefügt.")
 
 
+# Allergien eines Rezepts erfassen
 def ask_recipe_allergies():
-    print("Gib an, welche Allergien von diesem Rezept betroffen sind: ")
+    print("\nGib an, welche Allergien von diesem Rezept betroffen sind: ")
     print_allergies()
     return select_allergies()
 
 
+# Zutaten auswählen für die Filterfunktion
 def input_ingredients():
     stored_ingredients = []
 
@@ -66,6 +69,8 @@ def input_ingredients():
             print(f"{user_input.capitalize()} wurde hinzugefügt.")
 
 
+# filtert nach angegebenen Zutaten
+# gibt alle Rezepte an die mind. eine der angegebenen Zutaten enthält
 def filter_by_ingredients():
     recipes = load_recipes()
     searched_ingredients = input_ingredients()
@@ -88,6 +93,7 @@ def filter_by_ingredients():
     return filtered_recipes
 
 
+# Menüpunkt 8 und zeigt gefilterte Rezepte an
 def ingredient_filter():
     while True:
         clear_screen()
@@ -125,6 +131,7 @@ def ingredient_filter():
             details_recipe(filtered_recipes[int(choice) - 2])
 
 
+# fragt nach Allergien und gibt alle Rezepte zurück die keine angegebenen Allergien enthalten
 def filter_by_allergies():
     print("Wähle die Allergien, nach denen du filtern möchtest: ")
     selected_allergies = select_allergies()
@@ -148,6 +155,7 @@ def filter_by_allergies():
     return filtered_recipes
 
 
+# Menüpunkt und zeigt gefilterte Rezepte an
 def allergies_filter():
     while True:
         clear_screen()
@@ -186,33 +194,42 @@ def allergies_filter():
             details_recipe(filtered_recipes[int(choice) - 2])
 
 
-
+# fragt nach User Input
+# fragt nach Nummer um Favoriten zu bearbeiten
 def ask_recipe_number():
     recipes = load_recipes()
 
     while True:
-        number = input("Wähle anhand der Nummer welches Rezept du bearbeiten möchtest: ").strip()
+        number = input("Wähle anhand der Nummer welches Rezept du bearbeiten möchtest (oder wähle 'z' für zurück): ").strip().lower()
+        if number == "z":
+            return None
         if number.isdigit() and 1 <= int(number) <= len(recipes):
             return int(number) - 1
         print(f"Ungültige Eingabe! Bitte gib eine Nummer zwischen 1 und {len(recipes)} ein.")
 
 
+# fragt nach User Input
+# fragt ob Rezept von den Favoriten entfernt oder hinzugefügt werden soll
 def user_input2_favorites(): #checkt nur user input2. Wenn ungültig wird wieder gefragt mithilfe while loop
     while True:
         print('\n=== Favoriten bearbeiten ===')
         print('1. Hinzufügen')
         print('2. Entfernen')
-        user_input2 = input("\nWähle anhand der Nummer was du machen möchtest: ").strip()
+        user_input2 = input("\nWähle anhand der Nummer was du machen möchtest (oder wähle 'z' für zurück): ").strip().lower()
 
         if user_input2 in ("1", "1."):
             return "1"
 
         if user_input2 in ("2", "2."):
             return "2"
+
+        if user_input2 == "z":
+            return None
         
         print("Eingabe ist ungültig! Bitte überprüfe sie und versuche es noch einmal: ")
 
 
+# sucht alle Favoriten und die Rezepte werden nummeriert angezeigt 
 def get_favorites():
     recipes = load_recipes()
     favorite_recipes = []
@@ -228,6 +245,7 @@ def get_favorites():
     return favorite_recipes
 
 
+# Favoriten anzeigen und Option zurück zu gehen
 def show_favorites():
     favorite_recipes = get_favorites()
 
@@ -252,6 +270,7 @@ def show_favorites():
     return False
 
 
+#Rezept auswählen und als Favorit hinzufügen oder entfernen
 def change_favorite_status():
     recipes = load_recipes()
 
@@ -268,26 +287,33 @@ def change_favorite_status():
         print(f"{number}. {recipe['name']} (Favorit: {status})")
     print()
 
-    index = ask_recipe_number()
-    action = user_input2_favorites()
+    while True:
+        index = ask_recipe_number()
+        if index is None:
+            return None
+
+        action = user_input2_favorites()
+        if action is not None:
+            break
 
     recipe = recipes[index]
     if action == "1":
         if recipe["favorite"] == True:
-            print(f"Das Rezept für {recipe['name']} ist bereits in deinen Favoriten.")
-        elif recipe["favorite"] == True:
+            print(f"{recipe['name']} ist bereits in deinen Favoriten.")
+        elif recipe["favorite"] == False:
             recipe["favorite"] = True
-            print(f"Das Rezept für {recipe['name']} wurde zu den Favoriten hinzugefügt")
+            print(f"{recipe['name']} wurde zu den Favoriten hinzugefügt")
     elif action == "2":
         if recipe["favorite"] == False:
-            print(f"Das Rezept für {recipe['name']} ist schon nicht mehr in deinen Favoriten.")
+            print(f"{recipe['name']} ist schon nicht mehr in deinen Favoriten.")
         elif recipe["favorite"] == True:
             recipe["favorite"] = False
-            print(f"Das Rezept für {recipe['name']} wurde von den Favoriten entfernt")
+            print(f"{recipe['name']} wurde von den Favoriten entfernt")
 
     save_recipes(recipes)
 
 
+# Menüpunkt Favoriten
 def edit_favorites():
     while True:
         clear_screen()
@@ -296,9 +322,13 @@ def edit_favorites():
         print('1. Favoriten anzeigen' )
         print('2. Favoriten bearbeiten')
             
-        selection = input("\nWähle anhand der Nummer was du machen möchtest: ").strip()
-        while selection not in ("1", "1.", "2", "2."):
-            selection = input("Ungültige Eingabe! Wähle 1 oder 2: ").strip()
+        selection = input('\nWähle anhand der Nummer was du machen möchtest (oder wähle "z" für zurück): ').strip().lower()
+        while selection not in ("1", "1.", "2", "2.", "z"):
+            selection = input("Ungültige Eingabe! Wähle 1, 2 oder z: ").strip().lower()
+
+        if selection == "z":
+            clear_screen()
+            return
 
         if selection in ("1", "1."):
             print()
