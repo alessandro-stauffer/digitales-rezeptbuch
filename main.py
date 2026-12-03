@@ -7,7 +7,7 @@ from recipe_tools import scale_recipe_menu, shopping_list_menu
 from recipe_display import show_recipes
 from recipe_edit import edit_recipe
 from recipe_delete import delete_recipe
-from recipe_features import ingredient_filter, get_favorites, edit_favorites, allergies_filter
+from recipe_features import ingredient_filter, edit_favorites, allergies_filter
 
 def show_menu():
     print("\n=== Digitales Rezeptbuch ===")
