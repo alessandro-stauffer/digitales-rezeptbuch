@@ -1,16 +1,26 @@
 [
     {
         "name": "Tomatensuppe",
-        "portions": 6,
+        "portions": 4,
         "ingredients": [
             {
                 "name": "Tomaten",
-                "amount": 500.0,
+                "amount": 400.0,
                 "unit": "g"
             },
             {
                 "name": "Wasser",
                 "amount": 300.0,
+                "unit": "ml"
+            },
+            {
+                "name": "Zwiebel",
+                "amount": 1.0,
+                "unit": "Stück"
+            },
+            {
+                "name": "Olivenöl",
+                "amount": 5.0,
                 "unit": "ml"
             }
         ],
@@ -19,27 +29,50 @@
         "allergies": []
     },
     {
-        "name": "Bolognese",
+        "name": "Spaghetti Bolognese",
         "portions": 4,
         "ingredients": [
             {
-                "name": "Pasta",
-                "amount": 2.0,
+                "name": "Spaghetti",
+                "amount": 500.0,
                 "unit": "g"
             },
             {
-                "name": "Käse",
-                "amount": 40.0,
+                "name": "Muscheln",
+                "amount": 600.0,
+                "unit": "g"
+            },
+            {
+                "name": "Tomatenstücke",
+                "amount": 500.0,
+                "unit": "g"
+            },
+            {
+                "name": "Zwiebel",
+                "amount": 1.0,
+                "unit": "Stück"
+            },
+            {
+                "name": "Knoblauch",
+                "amount": 2.0,
+                "unit": "Stück"
+            },
+            {
+                "name": "Salz",
+                "amount": 3.0,
                 "unit": "g"
             }
         ],
         "favorite": false,
-        "allergies": [],
+        "allergies": [
+            "Gluten",
+            "Laktose"
+        ],
         "id": 3
     },
     {
         "name": "Pizza Margherita",
-        "portions": 10,
+        "portions": 2,
         "ingredients": [
             {
                 "name": "Pizzateig",
@@ -58,7 +91,10 @@
             }
         ],
         "favorite": true,
-        "allergies": [],
+        "allergies": [
+            "Gluten",
+            "Laktose"
+        ],
         "id": 4
     },
     {
@@ -89,106 +125,48 @@
                 "name": "Salz",
                 "amount": 2.0,
                 "unit": "g"
+            },
+            {
+                "name": "Tomatenstücke",
+                "amount": 300.0,
+                "unit": "g"
             }
         ],
         "favorite": false,
         "allergies": [
-            "Eier",
             "Gluten"
         ],
         "id": 5
     },
     {
-        "name": "Spaghetti Pesto",
-        "portions": 4,
+        "name": "Beeren-Mascarpone-Creme",
+        "portions": 5,
         "ingredients": [
             {
-                "name": "Spaghetti",
-                "amount": 500.0,
+                "name": "Mascarpone",
+                "amount": 400.0,
+                "unit": "g"
+            },
+            {
+                "name": "Joghurt Nature",
+                "amount": 100.0,
+                "unit": "g"
+            },
+            {
+                "name": "Zucker",
+                "amount": 150.0,
+                "unit": "g"
+            },
+            {
+                "name": "Puderzucker",
+                "amount": 30.0,
                 "unit": "g"
             }
         ],
         "favorite": true,
         "allergies": [
-            "Gluten",
             "Laktose"
         ],
         "id": 6
-    },
-    {
-        "name": "Test",
-        "portions": 8,
-        "ingredients": [
-            {
-                "name": "BANANA",
-                "amount": 30.0,
-                "unit": "g"
-            }
-        ],
-        "favorite": false,
-        "allergies": [],
-        "id": 7
-    },
-    {
-        "name": "Pommes",
-        "portions": 5,
-        "ingredients": [
-            {
-                "name": "Kartoffel",
-                "amount": 1.0,
-                "unit": "g"
-            }
-        ],
-        "favorite": false,
-        "allergies": [],
-        "id": 8
-    },
-    {
-        "name": "Test-Pasta",
-        "portions": 2,
-        "ingredients": [
-            {
-                "name": "Nudeln",
-                "amount": 200,
-                "unit": "g"
-            },
-            {
-                "name": "Tomatensauce",
-                "amount": 150,
-                "unit": "ml"
-            },
-            {
-                "name": "Käse",
-                "amount": 50,
-                "unit": "g"
-            }
-        ],
-        "id": 9,
-        "favorite": false,
-        "allergies": []
-    },
-    {
-        "name": "nudelnn",
-        "portions": 2,
-        "ingredients": [
-            {
-                "name": "Nudeln",
-                "amount": 200,
-                "unit": "g"
-            },
-            {
-                "name": "Tomatensauce",
-                "amount": 150,
-                "unit": "ml"
-            },
-            {
-                "name": "Käse",
-                "amount": 50,
-                "unit": "g"
-            }
-        ],
-        "id": 14,
-        "favorite": false,
-        "allergies": []
     }
 ]

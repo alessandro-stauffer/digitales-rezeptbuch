@@ -7,7 +7,7 @@ from recipe_tools import scale_recipe_menu, shopping_list_menu
 from recipe_display import show_recipes
 from recipe_edit import edit_recipe
 from recipe_delete import delete_recipe
-from recipe_features import ingredient_filter, get_favorites, edit_favorites, allergies_filter
+from recipe_features import ingredient_filter, edit_favorites, allergies_filter
 
 def show_menu():
     print("\n=== Digitales Rezeptbuch ===")
@@ -16,17 +16,17 @@ def show_menu():
     print("3. Rezepte anzeigen")
     print("4. Rezept bearbeiten")
     print("5. Rezept löschen")
-    print("6. Zutatenmengen skalieren")
+    print("6. Rezept skalieren")
     print("7. Einkaufsliste erstellen")
     print("8. Nach Zutaten filtern")
     print("9. Favoriten")
-    print("10. Allergien filtern")
+    print("10. Rezepte nach Allergien anzeigen")
     print("0. Programm beenden")
 
 def main():
     while True:
         show_menu()
-        choice = input("Wähle eine Option: ")
+        choice = input("Wähle eine Option: ").strip()
         if choice == "0":
             break
 

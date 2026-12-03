@@ -17,7 +17,9 @@ def ask_portions():
 def ask_recipe_name():
     is_valid = False
     while not is_valid:
-        recipe_name = input("Rezeptname eingeben: ")
+        recipe_name = input("Rezeptname eingeben (oder 'z' für zurück): ")
+        if recipe_name.strip().lower() == "z":
+            return None
         is_valid = validate_text(recipe_name)
         if not is_valid:
             print("Der Rezeptname darf nicht leer sein. Bitte gib einen Rezeptnamen ein.")
@@ -45,11 +47,11 @@ def ask_ingredient_amount():
     return ingredient_amount
 
 def ask_ingredient_unit():
-    is_valid = False
-    while not is_valid:
+    ingredient_unit = None
+    while ingredient_unit is None:
         ingredient_unit = input("Einheit eingeben (g, ml, Stück): ")
-        is_valid = validate_unit(ingredient_unit)
-        if not is_valid:
+        ingredient_unit = validate_unit(ingredient_unit)
+        if ingredient_unit is None:
             print("Ungültige Mengeneinheit. Bitte eine gültige Mengeneinheit (g, ml oder Stück) eingeben.")
 
     return ingredient_unit
@@ -85,6 +87,8 @@ def ask_ingredients():
 
 def ask_recipe():
     name = ask_recipe_name()
+    if name is None:
+        return None
     portions = ask_portions()
     ingredients = ask_ingredients()
     clear_screen()
@@ -105,6 +109,9 @@ def create_recipe():
         print("=== Neues Rezept erfassen ===\n")
         recipes = load_recipes()
         recipe = ask_recipe()
+        if recipe is None:
+            clear_screen()
+            return None
         clear_screen()
         recipe = add_recipe_id(recipe, recipes)
         recipes.append(recipe)
@@ -148,7 +155,11 @@ def create_recipe():
 def import_new_recipe():
     while True:
         clear_screen()
-        file_path = input("Dateipfad eingeben: ")
+        file_path = input("Dateipfad eingeben (oder wähle 'z' für zurück): ")
+
+        if file_path.strip().lower() == "z":
+            return None
+        
         recipes = load_recipes()
         recipe = import_recipe(file_path)
         if recipe is not None:

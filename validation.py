@@ -28,16 +28,25 @@ def validate_amount(amount_text):
         return None
 
 def validate_unit(unit_text):
-    allowed_units = ["g", "ml", "Stück"]
-    if unit_text in allowed_units:
-        return True
+    if not isinstance(unit_text, str): # checkt dass uni_text ein String ist
+        return None
+
+    unit_text = unit_text.strip().lower()
+
+    if unit_text == "g":
+        return "g"
+    elif unit_text == "ml":
+        return "ml"
+    elif unit_text == "stück":
+        return "Stück"
     else:
-        return False
+        return None
+    
 
 def validate_yes_no(answer_text):
-    if answer_text == "j":
+    if answer_text.lower() == "j":
         return True
-    elif answer_text == "n":
+    elif answer_text.lower() == "n":
         return False
     else:
         return None

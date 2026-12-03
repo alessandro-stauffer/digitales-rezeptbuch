@@ -14,7 +14,9 @@ def show_recipes():
         # Absicherung Absturz wegen Schleife bei leerem Rezeptbuch
         if not SelectRecipe:
             clear_screen()
-            print("Es sind noch keine Rezepte vorhanden.")
+            # kommt in die if-Schleife wenn Rezeptbuch leer ist
+            if not load_recipes():
+                print("Es sind noch keine Rezepte vorhanden.")
             return
 
         clear_screen()
@@ -46,7 +48,7 @@ def show_recipes():
         
 
 # from removed file recipe_select.py: FUNKTION REZEPTLISTE
-def select_recipe ():
+def select_recipe():
     ListOfRecipes = load_recipes()
 
     # Prüfung Rezeptbuch ist leer
@@ -59,15 +61,20 @@ def select_recipe ():
     print ('\n=== Rezeptliste ===')
 
     # Menünavigation über Nummerierung
-    for index, recipe in enumerate (ListOfRecipes):
+    for index, recipe in enumerate(ListOfRecipes):
         print(f'{index+1}. {recipe['name']}')
     
     # Schleife für Fehleingaben
     while True:
-        UsersChoice = input('\nWähle Rezept-Nr.: ')
+        UsersChoice = input('\nWähle Rezept-Nr. (oder wähle "z" für zurück): ').strip().lower()
+
+        if UsersChoice == "z":
+            # zwei mal None weil select_recipe zwei Werte zurückgibt
+            # wenn nur ein Wert zurückgegeben wird gibt es ein TypeError
+            return None, None
 
         # Prüfung, ob Eingabe eine Zahl ist
-        if UsersChoice .isdigit():
+        if UsersChoice.isdigit():
 
             # Umwandlung Eingabe von str in int
             UsersChoice = int(UsersChoice)
@@ -82,8 +89,10 @@ def select_recipe ():
                 return SelectedRecipe, UsersChoice-1
 
             # Fehleingaben
-            else: print(' \n--- kein Rezept gefunden --- \n[ERROR] Eingabe ungültig ! (siehe unter "Deine Rezepte" und gebe die Zahl des gewünschten Rezepts ein)') # falsche Zahl
-        else: print ('\n--- kein Rezept gefunden ---\n[ERROR] Eingabe ungültig ! (siehe unter "Deine Rezepte" und gib eine gültige ZAHL ohne Punkt ein)') # Buchstaben statt Zahl
+            else: 
+                print(' \n--- kein Rezept gefunden --- \nEingabe ungültig! (siehe unter "Rezeptliste" und gebe die Zahl des gewünschten Rezepts ein)') # falsche Zahl
+        else: 
+            print ('\n--- kein Rezept gefunden ---\nEingabe ungültig! (siehe unter "Rezeptliste" und gib eine gültige Zahl ohne Punkt ein)') # Buchstaben statt Zahl
 
 
 
@@ -99,7 +108,7 @@ def details_recipe(details):
     print('\nZutaten:')
 
     for ingredients in details['ingredients']:
-        print(f'- {ingredients['name']} {ingredients['amount']:g} {ingredients['unit']}')
+        print(f'- {ingredients['name']}: {ingredients['amount']:g} {ingredients['unit']}')
 
     if not details['allergies']:
         print('\nAllergien: keine erfasst')
