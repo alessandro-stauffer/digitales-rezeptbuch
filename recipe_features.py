@@ -210,7 +210,7 @@ def ask_recipe_number():
 
 # fragt nach User Input
 # fragt ob Rezept von den Favoriten entfernt oder hinzugefügt werden soll
-def user_input2_favorites(): #checkt nur user input2. Wenn ungültig wird wieder gefragt mithilfe while loop
+def ask_favorite_action(): #checkt nur user input2. Wenn ungültig wird wieder gefragt mithilfe while loop
     while True:
         print('\n=== Favoriten bearbeiten ===')
         print('1. Hinzufügen')
@@ -292,7 +292,7 @@ def change_favorite_status():
         if index is None:
             return None
 
-        action = user_input2_favorites()
+        action = ask_favorite_action()
         if action is not None:
             break
 

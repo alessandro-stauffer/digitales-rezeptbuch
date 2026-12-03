@@ -48,7 +48,7 @@ def show_recipes():
         
 
 # from removed file recipe_select.py: FUNKTION REZEPTLISTE
-def select_recipe ():
+def select_recipe():
     ListOfRecipes = load_recipes()
 
     # Prüfung Rezeptbuch ist leer
@@ -61,7 +61,7 @@ def select_recipe ():
     print ('\n=== Rezeptliste ===')
 
     # Menünavigation über Nummerierung
-    for index, recipe in enumerate (ListOfRecipes):
+    for index, recipe in enumerate(ListOfRecipes):
         print(f'{index+1}. {recipe['name']}')
     
     # Schleife für Fehleingaben
@@ -89,8 +89,10 @@ def select_recipe ():
                 return SelectedRecipe, UsersChoice-1
 
             # Fehleingaben
-            else: print(' \n--- kein Rezept gefunden --- \nEingabe ungültig! (siehe unter "Rezeptliste" und gebe die Zahl des gewünschten Rezepts ein)') # falsche Zahl
-        else: print ('\n--- kein Rezept gefunden ---\nEingabe ungültig! (siehe unter "Rezeptliste" und gib eine gültige Zahl ohne Punkt ein)') # Buchstaben statt Zahl
+            else: 
+                print(' \n--- kein Rezept gefunden --- \nEingabe ungültig! (siehe unter "Rezeptliste" und gebe die Zahl des gewünschten Rezepts ein)') # falsche Zahl
+        else: 
+            print ('\n--- kein Rezept gefunden ---\nEingabe ungültig! (siehe unter "Rezeptliste" und gib eine gültige Zahl ohne Punkt ein)') # Buchstaben statt Zahl
 
 
 

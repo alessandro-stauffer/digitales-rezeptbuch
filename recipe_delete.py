@@ -42,7 +42,7 @@ def delete_recipe():
                 print ('\n--- Löschvorgang abgebrochen --- \n')
                 break
                             
-            else: print('\n[ERROR] Eingabe ungültig ! (gib "J" oder "N" ein): ')
+            else: print('\nEingabe ungültig! Wähle j/n: ')
 
         # Auswahl Text im Menu
         choice = choose_next_action({

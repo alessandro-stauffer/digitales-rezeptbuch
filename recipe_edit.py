@@ -1,7 +1,7 @@
 from storage import load_recipes
 from storage import save_recipes
 from recipe_display import select_recipe
-from recipe_features import user_input2_favorites
+from recipe_features import ask_favorite_action
 from recipe_features import ask_recipe_allergies
 from recipe_input import ask_ingredients, ask_portions, ask_ingredient_amount, ask_ingredient_name, ask_ingredient_unit, ask_recipe_name
 from navigation import clear_screen, choose_next_action
@@ -120,7 +120,7 @@ def remove_ingredient(edit, index):
     return deleted
 
 
-# Zuataten ändern (5.)
+# Zutaten ändern (5.)
 def change_ingredient(edit, index):
     print(f'\n=== Zutaten "{edit['name']}" ändern ===')
     for no, ingredients in enumerate(edit['ingredients']):
@@ -130,7 +130,7 @@ def change_ingredient(edit, index):
 
     number = input('\nWähle die Zeilennummer, die du ändern willst (oder wähle "z" für zurück): ').lower().strip()
     if number == "z":
-        return False     # vorher: break (verlässt das Bearbeitungsmenu)
+        return False
                         
     if number.isdigit():
         number = int(number)-1
@@ -139,7 +139,7 @@ def change_ingredient(edit, index):
 
             row = edit['ingredients'][number] 
 
-            changed = edit_ingredient_details(edit, index, row) #frageeeeen weil unsicher
+            changed = edit_ingredient_details(edit, index, row)
 
         else:
             print('Eingabe ungültig! Siehe Zutatenliste und gib die Zahl der gewünschten Zeile ohne Punkt ein.')
@@ -213,7 +213,7 @@ def change_allergies(edit, index):
 # Favorit ändern (7.)
 def change_favorit(edit, index):      
     # Update Anpassung neue Version favorites
-    user_input2 = user_input2_favorites()
+    user_input2 = ask_favorite_action()
     if user_input2 == "1" or user_input2 == "1.":
         edit["favorite"] = True
         print('\n--- Favorit erfolgreich aktualisiert ---\n')
