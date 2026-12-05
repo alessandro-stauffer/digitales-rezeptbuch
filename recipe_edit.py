@@ -20,7 +20,7 @@ def print_edit_menu(edit):
     for ingredient in edit['ingredients']:
         print(f'- {ingredient['name']}: {ingredient['amount']:g} {ingredient['unit']}')
             
-    print('\n6. Allergien ändern ', end = '')
+    print('\n6. Allergien hinzufügen ', end = '')
     if not edit['allergies']:
         print('[keine erfasst]')
     else:

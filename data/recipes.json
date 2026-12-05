@@ -22,6 +22,11 @@
                 "name": "Olivenöl",
                 "amount": 5.0,
                 "unit": "ml"
+            },
+            {
+                "name": "Salz",
+                "amount": 3.0,
+                "unit": "g"
             }
         ],
         "id": 1,
@@ -29,7 +34,7 @@
         "allergies": []
     },
     {
-        "name": "Spaghetti Bolognese",
+        "name": "Spaghetti mit Meeresfrüchten",
         "portions": 4,
         "ingredients": [
             {
@@ -65,8 +70,7 @@
         ],
         "favorite": false,
         "allergies": [
-            "Gluten",
-            "Laktose"
+            "Weichstiere"
         ],
         "id": 3
     },
@@ -85,7 +89,7 @@
                 "unit": "ml"
             },
             {
-                "name": "Mozarella",
+                "name": "Mozzarella",
                 "amount": 250.0,
                 "unit": "g"
             }
@@ -160,6 +164,11 @@
             {
                 "name": "Puderzucker",
                 "amount": 30.0,
+                "unit": "g"
+            },
+            {
+                "name": "Himbeere",
+                "amount": 300.0,
                 "unit": "g"
             }
         ],

@@ -4,7 +4,6 @@ from navigation import clear_screen, choose_next_action
 # Funktion REZEPTE ANZEIGEN
 def show_recipes():
 
-    # Schleife für R am Schluss
     while True:
         clear_screen()
 
